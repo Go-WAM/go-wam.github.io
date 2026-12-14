@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:08.680
+This is GoWAM: world action models with subgoal imagination, for goal-aware long-horizon robotic manipulation.
+
+2
+00:00:09.160 --> 00:00:13.908
+Conventional WAMs predict future frames aligned with the action chunk.
+
+3
+00:00:13.918 --> 00:00:16.980
+These predictions capture how the world changes,
+
+4
+00:00:16.990 --> 00:00:20.545
+but may not reveal what completes the current subtask.
+
+5
+00:00:20.555 --> 00:00:23.445
+GoWAM introduces subgoal imagination,
+
+6
+00:00:23.455 --> 00:00:25.910
+learning both short-horizon dynamics
+
+7
+00:00:25.920 --> 00:00:29.563
+and event-aligned completion states for goal-aware action prediction.
+
+8
+00:00:30.898 --> 00:00:33.530
+But which outcome comes next?
+
+9
+00:00:33.540 --> 00:00:36.519
+That depends on what’s already happened.
+
+10
+00:00:36.529 --> 00:00:41.958
+During training, GoWAM remembers the initial view and each completed subtask.
+
+11
+00:00:41.968 --> 00:00:46.330
+Once the cup is inside, the next goal is to close the door.
+
+12
+00:00:46.380 --> 00:00:50.432
+During training, we know when each subtask is completed.
+
+13
+00:00:50.442 --> 00:00:55.458
+At deployment, however, these milestones are not readily available.
+
+14
+00:00:55.468 --> 00:01:00.613
+To bridge this gap, we introduce joint video-action self-distillation.
+
+15
+00:01:00.623 --> 00:01:04.788
+We run the same model twice, with and without memory.
+
+16
+00:01:04.798 --> 00:01:08.216
+Only the teacher sees past milestones.
+
+17
+00:01:08.226 --> 00:01:12.860
+The student learns to match the teacher's video and action predictions.
+
+18
+00:01:13.429 --> 00:01:16.660
+At deployment, GoWAM predicts actions directly,
+
+19
+00:01:16.670 --> 00:01:20.594
+without storing history or generating future frames.
+
+20
+00:01:21.850 --> 00:01:28.540
+Without prior robot data pretraining, GoWAM achieves 78.7% success on LIBERO-Plus,
+
+21
+00:01:28.550 --> 00:01:32.895
+and a 10.64 average score on RoboDojo.
+
+22
+00:01:33.400 --> 00:01:38.270
+Across real-world tasks, GoWAM reaches 90% overall success,
+
+23
+00:01:38.280 --> 00:01:44.420
+outperforming Fast-WAM at 40% and π0.5 at 55%.
+
+24
+00:01:45.233 --> 00:01:50.252
+Microwave has four subtasks, from opening the door to setting the timer.
+
+25
+00:01:50.262 --> 00:01:54.077
+GoWAM achieves 100% task success.
+
+26
+00:01:56.723 --> 00:02:02.913
+Randomized dish positions test position generalization, with 100% task success.
+
+27
+00:02:04.067 --> 00:02:07.340
+Pack Handbag has twenty subtasks,
+
+28
+00:02:07.350 --> 00:02:11.727
+including unzipping, opening, loading objects, and closing the bag.
+
+29
+00:02:11.737 --> 00:02:16.157
+This long-horizon task reaches 70% success.
+
+30
+00:02:27.600 --> 00:02:30.440
+Even after packing all three objects,
+
+31
+00:02:30.450 --> 00:02:34.663
+the robot must precisely coordinate both arms to close the zipper.
+
+32
+00:02:37.616 --> 00:02:42.862
+GoWAM learns what completes a subtask, for goal-aware action prediction.
